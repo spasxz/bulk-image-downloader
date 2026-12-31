@@ -71,7 +71,7 @@ npm ci
 npm run dev                    # http://localhost:3000
 ```
 
-`bash termux/build-package.sh` builds the phone package. Pushing a tag such as `v1.0.1` publishes it as a release.
+Phones install straight from the `main` branch and use the ready-made interface in `termux/web`. After changing `frontend/`, run `bash termux/build-web.sh` and commit the result.
 
 **How it is built:** FastAPI, SQLAlchemy and SQLite; Next.js and Tailwind CSS; Playwright for JavaScript pages. Every connection, including those made by Chromium, goes through one HTTP client that checks the resolved IP address, so scans cannot reach private networks.
 

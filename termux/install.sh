@@ -10,10 +10,7 @@ case "${PREFIX:-}" in
 This script only runs inside Termux." ;;
 esac
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APP="$HERE"
-[ -d "$APP/backend" ] || APP="$(dirname "$HERE")"
-FILES="$HERE"
-[ -f "$FILES/requirements.txt" ] || FILES="$HERE/termux"
+APP="$(dirname "$HERE")"
 cd "$APP"
 
 say "ধাপ ১/৩: Termux package নামানো হচ্ছে...
@@ -31,13 +28,13 @@ Installing Python packages..."
 rm -rf .venv
 python -m venv --system-site-packages .venv
 PIP=".venv/bin/python -m pip --disable-pip-version-check"
-if ! $PIP install --only-binary=:all: --find-links "$FILES/wheels" -r "$FILES/requirements.txt"; then
+if ! $PIP install --only-binary=:all: --find-links "$HERE/wheels" -r "$HERE/requirements.txt"; then
   say "এই ফোনের জন্য তৈরি package নেই, তাই ফোনেই build হচ্ছে। ১০ থেকে ৪০ মিনিট লাগতে পারে...
 No ready-made package for this phone; building it now (10 to 40 minutes)..."
   $APT install rust binutils clang maturin
   ANDROID_API_LEVEL="$(getprop ro.build.version.sdk)"
   export ANDROID_API_LEVEL
-  $PIP install --find-links "$FILES/wheels" -r "$FILES/requirements.txt"
+  $PIP install --find-links "$HERE/wheels" -r "$HERE/requirements.txt"
 fi
 
 say "ধাপ ৩/৩: যাচাই ও shortcut...
@@ -46,7 +43,7 @@ Checking..."
 The install did not finish. Please open a GitHub issue with the error above."
 cat > "$PREFIX/bin/imgdl" <<EOF
 #!$PREFIX/bin/bash
-exec bash "$FILES/imgdl.sh" "\$@"
+exec bash "$HERE/imgdl.sh" "\$@"
 EOF
 chmod 700 "$PREFIX/bin/imgdl"
 

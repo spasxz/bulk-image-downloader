@@ -4,8 +4,7 @@
 #   imgdl update   install the latest version; scans and ZIP files are kept
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APP="$HERE"
-[ -d "$APP/backend" ] || APP="$(dirname "$HERE")"
+APP="$(dirname "$HERE")"
 PORT="${PORT:-8080}"
 URL="http://localhost:$PORT"
 
@@ -33,6 +32,7 @@ if healthy; then
   exit 0
 fi
 
+export WEB_DIR="$HERE/web"
 export DATA_DIR="${DATA_DIR:-$HOME/image-downloader-data}"
 # Kinder to a phone's memory than the server defaults
 export MAX_CONCURRENT_SCANS="${MAX_CONCURRENT_SCANS:-1}"
