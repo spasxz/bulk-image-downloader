@@ -1,0 +1,14 @@
+# Pillow, lxml and Playwright come from Termux's own packages (pkg), not from pip.
+fastapi==0.170.9
+uvicorn==0.58.0
+httpx==0.29.0
+httpcore==1.0.9
+beautifulsoup4==4.15.0
+sqlalchemy==2.1.10
+alembic==1.20.1
+pydantic==2.14.4
+pydantic-settings==2.16.4
+defusedxml==0.7.1
+protego==0.7.0
+idna==3.22
+certifi==2026.11.20

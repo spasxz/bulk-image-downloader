@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Colours come from a photo lab: graphite film base and a red-orange safelight. */
+:root {
+  color-scheme: dark;
+  --bg: #121211;
+  --surface: #1a1a18;
+  --raised: #242321;
+  --line: #33312d;
+  --ink: #f1efe9;
+  --muted: #a8a398;
+  --accent: #ff6b4a;
+  --accent-ink: #1c0d08;
+  --accent-soft: #3a1f17;
+  --good: #6fc38b;
+  --warn: #e8b04b;
+  --bad: #ff8f8f;
+  --glow: rgb(255 107 74 / 0.09);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --raised: #ebebe7;
+  --line: #d9d8d2;
+  --ink: #1b1a18;
+  --muted: #625f57;
+  --accent: #c93d1b;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbe3dc;
+  --good: #1f7a42;
+  --warn: #8a5a00;
+  --bad: #b3261e;
+  --glow: rgb(201 61 27 / 0.05);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: "Geist Variable", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--line) transparent;
+  }
+  body {
+    background: radial-gradient(70rem 32rem at 60% -12rem, var(--glow), transparent) no-repeat var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  button, a, summary, label { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), summary, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  dialog { color: inherit; }
+  dialog::backdrop { background: rgb(8 8 7 / 0.72); backdrop-filter: blur(3px); }
+  body:has(dialog[open]) { overflow: hidden; }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 0 0.875rem;
+  /* 16px stops iOS from zooming the page when an input gets focus */
+  font-size: 1rem;
+  &::placeholder { color: var(--muted); }
+}
+
+/* Transparent images need a backdrop that works for dark and light artwork alike */
+@utility checker {
+  background: repeating-conic-gradient(#8b8b86 0 25%, #a3a39e 0 50%) 0 0 / 16px 16px;
+}
+
+/* Film perforations along the scan progress strip */
+@utility perforated {
+  background-image: radial-gradient(circle at center, var(--bg) 0 2.5px, transparent 3px);
+  background-size: 14px 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

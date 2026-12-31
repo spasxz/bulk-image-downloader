@@ -1,0 +1,50 @@
+name: image-downloader
+
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [backend, frontend]
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${HTTP_PORT:-8080}:80"
+      - "${BIND_ADDRESS:-127.0.0.1}:${HTTPS_PORT:-8443}:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      AUTH_MODE: ${AUTH_MODE:-off}
+      AUTH_USER: ${AUTH_USER:-admin}
+      AUTH_HASH: ${AUTH_HASH:-}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+  backend:
+    build: { context: ., target: backend }
+    image: image-downloader-backend
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      MAX_CONCURRENT_SCANS: ${MAX_CONCURRENT_SCANS:-3}
+      MAX_CONCURRENT_DOWNLOADS: ${MAX_CONCURRENT_DOWNLOADS:-2}
+      MAX_CONCURRENT_RENDERS: ${MAX_CONCURRENT_RENDERS:-2}
+      SSRF_ALLOWLIST: ${SSRF_ALLOWLIST:-}
+      ALLOWED_PORTS: ${ALLOWED_PORTS:-80,443,8080,8443}
+    volumes:
+      - app-data:/data
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      # Docker's default profile plus user namespaces, so Chromium can use its own sandbox
+      - seccomp:./deploy/chromium-seccomp.json
+
+  frontend:
+    build: { context: ., target: frontend }
+    image: image-downloader-frontend
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  app-data:
+  caddy-data:

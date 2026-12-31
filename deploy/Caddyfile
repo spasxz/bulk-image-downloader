@@ -1,0 +1,22 @@
+# SITE_ADDRESS=":80" serves plain HTTP. With a domain name, Caddy gets and renews an
+# HTTPS certificate by itself.
+
+(auth_off) {
+}
+(auth_on) {
+	basic_auth {
+		{$AUTH_USER} {$AUTH_HASH}
+	}
+}
+
+{$SITE_ADDRESS} {
+	import auth_{$AUTH_MODE}
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+	handle {
+		encode zstd gzip
+		reverse_proxy frontend:3000
+	}
+}
